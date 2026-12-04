@@ -25,23 +25,12 @@ class TrafficSearch:
         }
 
     def heuristic(self, r, c, found):
-        remaining = list(self.victims - found)
+        remaining = self.victims - found
         if not remaining:
             return 0
-
-        total_h = 0
-        cur_r, cur_c = r, c
-        temp = remaining[:]
-
-        while temp:
-            nearest = min(temp, key=lambda v: abs(v[0] - cur_r) + abs(v[1] - cur_c))
-            d = abs(nearest[0] - cur_r) + abs(nearest[1] - cur_c)
-            total_h += d
-
-            cur_r, cur_c = nearest
-            temp.remove(nearest)
-
-        return total_h
+        # admissible: every cell costs at least 1 minute, so the farthest
+        # remaining victim needs at least its Manhattan distance in minutes
+        return max(abs(r - vr) + abs(c - vc) for vr, vc in remaining)
 
     def run_ucs(self, log_filename="ucs_log.txt"):
         visited = dict()

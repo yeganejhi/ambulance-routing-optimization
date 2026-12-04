@@ -3,19 +3,10 @@ import heapq
 import random
 
 def heuristic(r, c, victims, found):
-    remaining = list(victims - found)
+    remaining = victims - found
     if not remaining:
         return 0
-    total_h = 0
-    cur_r, cur_c = r, c
-    temp = remaining[:]
-    while temp:
-        nearest = min(temp, key=lambda v: abs(v[0] - cur_r) + abs(v[1] - cur_c))
-        d = abs(nearest[0] - cur_r) + abs(nearest[1] - cur_c)
-        total_h += d
-        cur_r, cur_c = nearest
-        temp.remove(nearest)
-    return total_h
+    return max(abs(r - vr) + abs(c - vc) for vr, vc in remaining)
 
 
 def astar_route_time(grid, start, victims_subset):
@@ -29,7 +20,7 @@ def astar_route_time(grid, start, victims_subset):
     def h_fun(r, c, found):
         return heuristic(r, c, victims, found)
 
-    moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    moves = [(-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)]
 
     found0 = frozenset()
     h0 = h_fun(start_r, start_c, found0)

@@ -1,32 +1,32 @@
 # astar.py
 import heapq
 
-#defualt implemantion of huristic method
-# def heuristic(r, c, victims, found):
-#     remaining = victims - found
-#     if not remaining:
-#         return 0
-#     return max(abs(r - vr) + abs(c - vc) for vr, vc in remaining)
-
-# better method
+# default heuristic
 def heuristic(r, c, victims, found):
-    remaining = list(victims - found)
+    remaining = victims - found
     if not remaining:
         return 0
+    return max(abs(r - vr) + abs(c - vc) for vr, vc in remaining)
+
+# alternative heuristic (not admissible)
+# def heuristic(r, c, victims, found):
+#     remaining = list(victims - found)
+#     if not remaining:
+#         return 0
     
-    total_h = 0
-    cur_r, cur_c = r, c
-    temp = remaining[:]
+#     total_h = 0
+#     cur_r, cur_c = r, c
+#     temp = remaining[:]
 
-    while temp:
-        nearest = min(temp, key=lambda v: abs(v[0] - cur_r) + abs(v[1] - cur_c))
-        d = abs(nearest[0] - cur_r) + abs(nearest[1] - cur_c)
-        total_h += d
+#     while temp:
+#         nearest = min(temp, key=lambda v: abs(v[0] - cur_r) + abs(v[1] - cur_c))
+#         d = abs(nearest[0] - cur_r) + abs(nearest[1] - cur_c)
+#         total_h += d
 
-        cur_r, cur_c = nearest
-        temp.remove(nearest)
+#         cur_r, cur_c = nearest
+#         temp.remove(nearest)
 
-    return total_h
+#     return total_h
 
 
 def astar_with_traffic_and_log(grid, log_filename="astar_log.txt"):
